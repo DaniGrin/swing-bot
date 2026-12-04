@@ -91,14 +91,14 @@ def handle_bar(ts, o, h, l, c, ema, atr, up, dn, s, args, tag):
     # --- manage an open position: stop first, then ratchet the step-trail ---
     if s["side"] == 1:
         if l <= s["stop"]:
-            _close(s, s["stop"], tag, ts)
+            _close(s, min(s["stop"], o), tag, ts)          # a stop cannot fill better than the open
         else:
             s["peak"] = max(s["peak"], (h - s["entry"]) / s["R"])
             lvl = math.floor(s["peak"] - args.activate) if s["peak"] >= args.activate else -1.0
             s["stop"] = s["entry"] + lvl * s["R"]
     elif s["side"] == -1:
         if h >= s["stop"]:
-            _close(s, s["stop"], tag, ts)
+            _close(s, max(s["stop"], o), tag, ts)          # a stop cannot fill better than the open
         else:
             s["peak"] = max(s["peak"], (s["entry"] - l) / s["R"])
             lvl = math.floor(s["peak"] - args.activate) if s["peak"] >= args.activate else -1.0
