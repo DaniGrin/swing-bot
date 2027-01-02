@@ -88,3 +88,5 @@
 [2026-12-31 02:03:19] === SLV daily swing | equity $10,390.95 | k1.5 activate2.0R risk 1% ===
 [2027-01-01 02:19:18] === SLV daily swing | equity $10,390.95 | k1.5 activate2.0R risk 1% ===
 [2027-01-01 02:19:18]   2026-12-30  ENTER SHORT @ 36.42  qty 51.57  stop 38.43  (R=2.01)
+[2027-01-02 02:20:18] === SLV daily swing | equity $10,390.95 | k1.5 activate2.0R risk 1% ===
+[2027-01-02 02:20:18]   2026-12-31  EXIT @ 38.74  -1.15R  PnL -121.53  equity 10269.42  (WR 1/3)
